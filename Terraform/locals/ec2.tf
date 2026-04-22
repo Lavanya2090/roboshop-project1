@@ -1,0 +1,37 @@
+resource "aws_instance" "example" {
+  ami           = "ami-0f3caa1cf4417e51b"
+  instance_type = "t3.micro"
+
+  vpc_security_group_ids = [aws_security_group.allow_tls.id]  #it is checing for security id so 
+  #it will go down execty security id resource and come pback her keep sg id in vpc variable.
+
+  tags = {
+    Name = "local.instance_name" #using local variable to assign the name tag to the instance
+    project = "Roboshop"
+  }
+}
+
+resource "aws_security_group" "allow_tls" {
+  name        = "allow_all _Terraform-remote-state"
+  description = "Allow TLS inbound traffic and all outbound traffic"
+  
+    egress {
+    from_port        = 0
+    to_port          = 0
+    protocol         = "-1"
+    cidr_blocks      = ["0.0.0.0/0"]
+    ipv6_cidr_blocks = ["::/0"]
+  }
+
+    ingress {
+    from_port       = 0
+    to_port         = 0
+    protocol        = "-1"
+    cidr_blocks      = ["0.0.0.0/0"]
+    ipv6_cidr_blocks = ["::/0"]
+  }
+
+  tags = {
+    Name = "allow_all _Terraform"
+  }
+}
